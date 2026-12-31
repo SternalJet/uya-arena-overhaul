@@ -1,0 +1,15 @@
+build/
+build-dev/
+build-tests/
+dist/
+*.zip
+*.tgz
+*.obj
+*.exe
+*.dll
+*.pdb
+*.exp
+*.lib
+*.log
+.vs/
+.DS_Store

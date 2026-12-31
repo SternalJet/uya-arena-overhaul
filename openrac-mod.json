@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "id": "uya-arena-overhaul",
+  "name": "UYA Arena Overhaul",
+  "version": "1.0.0",
+  "author": "SternalJet",
+  "description": "Four escalating 25-round challenges and a 100-round Gauntlet for the Annihilation Nation arena in Ratchet & Clank: Up Your Arsenal, with custom modifiers and an instant switch back to the original Retail arena.",
+  "license": "MIT",
+  "type": "native",
+  "api": "1.43",
+  "games": {
+    "rac3": ["ntsc"]
+  },
+  "plugin": {
+    "windows-x86_64": "lib/windows-x86_64/uya_arena_overhaul.dll"
+  },
+  "hooks": [
+    "rac3.player.take_damage",
+    "rac3.weapon.take_ammo",
+    "rac3.weapon.add_ammo",
+    "rac3.moby.record_death"
+  ],
+  "settings": [
+    {
+      "key": "hud_badges",
+      "name": "Show Arcade HUD & Menu Overlay",
+      "description": "Display the mod challenge list overlay in the Annihilation Nation terminal and color-coded modifier badges during fights.",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "trace",
+      "name": "Debug Log Trace",
+      "description": "Write detailed arena state transitions and Ammo Karma events to the OpenRAC log.",
+      "type": "bool",
+      "default": false
+    }
+  ]
+}
