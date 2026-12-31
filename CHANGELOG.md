@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-31
+
+- Increased Pay to Spray shot costs and gave each weapon a fixed cost based on its power and fire rate. For example, the Shock Blaster now costs 300 bolts per shot (previously 200), the N60 Storm costs 150 (previously 40), and the RY3NO costs 5,000.
+- Weapon upgrades no longer change Pay to Spray shot costs.
+- Wrench kills still return up to 2,000 bolts each, and the maximum pot remains 375,000.
+- Interrupted Gauntlet runs saved by version 1.0.0 can still be resumed.
+
 ## 1.0.0 - 2026-12-31
 
 First release of UYA Arena Overhaul for Windows x86_64.

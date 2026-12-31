@@ -769,19 +769,78 @@ void test_extended_challenges() {
     PayToSprayState ps;
     ps.begin_standard();
     assert(ps.pot == 300000);
-    assert(ps.on_gun_shot(39, 100) == 60 && ps.pot == 299940);
-    assert(ps.on_kill(WRENCH_ITEM_ID) == 2000 && ps.pot == 301940);
-    for (int n = 0; n < 1000; ++n) ps.on_gun_shot(47, 150);
+    assert(ps.on_gun_shot(39, 100) == 300 && ps.pot == 299700);
+    assert(ps.on_kill(WRENCH_ITEM_ID) == 2000 && ps.pot == 301700);
+    for (int n = 0; n < 300; ++n) ps.on_gun_shot(47, 150);
     assert(ps.pot > 250000 && ps.pot < 302000);
     for (int n = 0; n < 400; ++n) ps.on_kill(WRENCH_ITEM_ID);
     assert(ps.pot == PAY_TO_SPRAY_POT_CAP);
     assert(ps.final_payout(3.0) == 1125000);
     for (int n = 0; n < 1000; ++n) ps.on_gun_shot(16, 1);
     assert(ps.pot == 0);
-    assert(PayToSprayState::standard_shot_cost(10000) >= 10);
+    assert(PayToSprayState::standard_shot_cost(254, 10000) >= 10);
     ps.end();
     ps.begin(100000);
     assert(!ps.standard_25);
+}
+
+void test_pay_to_spray_cost_table() {
+    struct Cost { uint8_t id; int32_t bolts; };
+    const Cost expected[] = {
+        {151, 5000},
+        {95, 3000},
+        {19, 2500},
+        {119, 2000},
+        {87, 2000},
+        {111, 1500},
+        {21, 1250},
+        {16, 1000},
+        {71, 1250},
+        {55, 1000},
+        {22, 750},
+        {103, 750},
+        {63, 750},
+        {79, 600},
+        {39, 300},
+        {127, 300},
+        {17, 175},
+        {47, 150}
+    };
+    PayToSprayState ps;
+    for (const auto& e : expected) {
+        const int mx = weapon_max_ammo_for_row(e.id);
+        assert(mx > 0);
+        ps.begin_standard();
+        assert(ps.on_gun_shot(e.id, mx) == e.bolts);
+        assert(ps.pot == PAY_TO_SPRAY_POT - e.bolts);
+        // Upgraded ammunition capacity doesn't change the price.
+        assert(PayToSprayState::standard_shot_cost(e.id, mx * 2) == e.bolts);
+    }
+    for (int id : UYA_GUNS) {
+        bool listed = false;
+        for (const auto& e : expected) listed = listed || e.id == id;
+        assert(listed || weapon_max_ammo_for_row(static_cast<uint8_t>(id)) == 0);
+    }
+    using P = PayToSprayState;
+    assert(P::standard_shot_cost(WRENCH_ITEM_ID, 1) == 0);
+    // N60 Storm fires every 14 frames; Shock Blaster every 33.
+    assert(P::standard_shot_cost(47, 150) < P::standard_shot_cost(39, 30));
+    assert(P::standard_shot_cost(47, 150) * 33 >= P::standard_shot_cost(39, 30) * 14);
+    for (const auto& e : expected)
+        assert(P::standard_shot_cost(151, 25) >= e.bolts);
+    assert(P::standard_shot_cost(254, 10000) >= 150);
+
+    ps.begin_standard();
+    ps.on_gun_shot(151, 25);
+    assert(ps.on_kill(WRENCH_ITEM_ID) == 2000 && ps.pot == 297000);
+    // Model mixed run across roughly 344 enemies.
+    ps.begin_standard();
+    for (int i = 0; i < 150; ++i) ps.on_gun_shot(39, 30);   // ~100 kills
+    for (int i = 0; i < 480; ++i) ps.on_gun_shot(47, 150);  // ~120 kills
+    for (int i = 0; i < 20; ++i) ps.on_gun_shot(119, 8);    // ~80 kills
+    for (int i = 0; i < 10; ++i) ps.on_gun_shot(95, 8);     // ~44 kills
+    const int drained = PAY_TO_SPRAY_POT - ps.pot;
+    assert(drained >= 150000 && drained <= 210000);
 }
 
 void test_pay_to_spray_hud() {
@@ -792,19 +851,19 @@ void test_pay_to_spray_hud() {
     assert(h.spent_text().empty());
     assert(h.second_text(ps.pot, ps.start_pot).empty());
 
-    assert(PayToSprayState::standard_shot_cost(30) == 200);
+    assert(PayToSprayState::standard_shot_cost(39, 30) == 300);
     for (int i = 0; i < 5; ++i) {
         h.spend(ps.on_gun_shot(39, 30));
         h.tick();
     }
-    assert(ps.pot == 299000);
-    assert(h.spent_text() == "-1,000");
+    assert(ps.pot == 298500);
+    assert(h.spent_text() == "-1,500");
 
     h.gain(ps.on_kill(WRENCH_ITEM_ID), ps.pot);
-    assert(ps.pot == 301000);
+    assert(ps.pot == 300500);
     assert(h.second_text(ps.pot, ps.start_pot) == "+2,000");
     assert(h.second_color(ps.pot, ps.start_pot) == PayToSprayHud::GREEN);
-    assert(h.spent_text() == "-1,000");
+    assert(h.spent_text() == "-1,500");
 
     for (int i = 0; i < PayToSprayHud::DURATION_FRAMES; ++i) h.tick();
     assert(h.spent_text().empty());
@@ -1290,6 +1349,7 @@ int main() {
 
     test_pay_to_spray();
     test_pay_to_spray_hud();
+    test_pay_to_spray_cost_table();
     test_double_or_nothing();
     test_sternaljet_gauntlet();
     test_repeat_tiers();
@@ -1297,6 +1357,6 @@ int main() {
     test_higher_multiplier_cap();
     test_extended_challenges();
     test_turbo_states();
-    std::printf("ALL 16 UYA ARENA OVERHAUL CORE UNIT TESTS PASSED!\n");
+    std::printf("ALL 17 UYA ARENA OVERHAUL CORE UNIT TESTS PASSED!\n");
     return 0;
 }

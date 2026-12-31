@@ -658,9 +658,33 @@ int32_t PayToSprayState::per_shot_cost(int32_t max_ammo) {
     return std::clamp<int32_t>(cost, 5, 400) * PAY_TO_SPRAY_SCALE;
 }
 
-int32_t PayToSprayState::standard_shot_cost(int32_t max_ammo) {
+int32_t PayToSprayState::standard_shot_cost(uint8_t weapon_id, int32_t max_ammo) {
+    if (weapon_id == WRENCH_ITEM_ID || weapon_id == 0u) return 0;
+    // Fixed across upgrades: upgrading a weapon shouldn't make its shots cheaper.
+    switch (weapon_id) {
+        case 151: return 5000; // RY3NO
+        case 95: return 3000; // Rift Inducer
+        case 19: return 2500; // Bouncer
+        case 119: return 2000; // Nitro Launcher
+        case 87: return 2000; // Agents of Doom
+        case 111: return 1500; // Flux Rifle
+        case 21: return 1250; // Miniturret Glove
+        case 16: return 1000; // Plasma Coil
+        case 71: return 1250; // Spitting Hydra
+        case 55: return 1000; // Infector
+        case 22: return 750; // Shield Charger
+        case 103: return 750; // Holo Shield Glove
+        case 63: return 750; // Annihilator
+        case 79: return 600; // Disc Blade Gun
+        case 39: return 300; // Shock Blaster
+        case 127: return 300; // Plasma Whip
+        case 17: return 175; // Lava Gun
+        case 47: return 150; // N60 Storm
+        default: break;
+    }
+    // Unlisted ammo-consuming items scale with their ammunition capacity.
     int32_t cap = std::max<int32_t>(1, max_ammo);
-    return std::clamp<int32_t>(static_cast<int32_t>(std::llround(PAY_TO_SPRAY_COST_PER_MAG / cap)), 10, 1000);
+    return std::clamp<int32_t>(static_cast<int32_t>(std::llround(15000.0 / cap)), 150, 3000);
 }
 
 void PayToSprayState::begin_standard(int32_t initial_pot) {
@@ -685,7 +709,7 @@ void PayToSprayState::end() {
 
 int32_t PayToSprayState::on_gun_shot(uint8_t weapon_id, int32_t max_ammo) {
     if (!active || weapon_id == WRENCH_ITEM_ID || weapon_id == 0u) return 0;
-    int32_t cost = standard_25 ? standard_shot_cost(max_ammo) : per_shot_cost(max_ammo);
+    int32_t cost = standard_25 ? standard_shot_cost(weapon_id, max_ammo) : per_shot_cost(max_ammo);
     auto sat = [](int64_t v) { return static_cast<int32_t>(std::clamp<int64_t>(v, -1000000000, 1000000000)); };
     pot = sat(static_cast<int64_t>(pot) - cost);
     if (standard_25) pot = std::max<int32_t>(0, pot);

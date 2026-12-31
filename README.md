@@ -2,9 +2,9 @@
 
 <img src="icon.png" alt="UYA Arena Overhaul icon" width="96">
 
-**Version 1.0.0 · by SternalJet**
+**Version 1.0.1 · by SternalJet**
 
-[Download 1.0.0](https://github.com/SternalJet/uya-arena-overhaul/releases/tag/v1.0.0) · [Changelog](CHANGELOG.md)
+[Download 1.0.1](https://github.com/SternalJet/uya-arena-overhaul/releases/tag/v1.0.1) · [Changelog](CHANGELOG.md)
 
 Welcome back to Annihilation Nation! **UYA Arena Overhaul** adds five new challenges to the arena in **Ratchet & Clank: Up Your Arsenal** on OpenRAC. Fight through flooded arenas, stack modifiers, and try your luck in a 100-round Gauntlet for a million bolts. When you want the original arena back, it's one button away.
 
@@ -51,7 +51,32 @@ You start with a **300,000-bolt pot**. Every gun shot takes bolts out of that po
 
 The **on-screen POT counter** at the upper right, below your regular bolt counter, shows the current pot throughout Pay to Spray using the game's own HUD font. A red number briefly shows bolts spent by shooting (rapid-fire shots are added together), and a green number shows bolts earned from wrench kills. Below 25% of the starting pot (75,000 bolts), the counter turns orange and warns you to use your wrench. It turns red if the pot is empty.
 
-A full magazine costs about **6,000 bolts**, divided across the gun's shots: for example, the Shock Blaster costs 200 bolts per shot and the N60 Storm costs 40.
+Each weapon has a fixed cost per shot, based on its power and fire rate. Weapon upgrades don't change these costs.
+
+| Weapon | Cost per shot |
+|---|---:|
+| RY3NO | 5,000 |
+| Rift Inducer | 3,000 |
+| Bouncer | 2,500 |
+| Nitro Launcher | 2,000 |
+| Agents of Doom | 2,000 |
+| Flux Rifle | 1,500 |
+| Miniturret Glove | 1,250 |
+| Plasma Coil | 1,000 |
+| Spitting Hydra | 1,250 |
+| Infector | 1,000 |
+| Shield Charger | 750 |
+| Holo Shield Glove | 750 |
+| Annihilator | 750 |
+| Disc Blade Gun | 600 |
+| Shock Blaster | 300 |
+| Plasma Whip | 300 |
+| Lava Gun | 175 |
+| N60 Storm | 150 |
+| OmniWrench | Free |
+| Suck Cannon, Qwack-O-Ray | Free (no ammunition used) |
+
+Using guns for most of a 25-round run should drain about **50–70%** of the starting pot. Switch to your wrench whenever it's safe to keep more of the prize.
 
 ### Double or Nothing
 
@@ -107,7 +132,7 @@ Requires **Windows 64-bit (x86_64)**, the **USA NTSC** version of Up Your Arsena
 
 1. Close the game and back up your saves.
 2. Open the OpenRAC launcher, go to **Mods**, and select **Up Your Arsenal**.
-3. Under **Add a mod**, choose **File** and select `uya-arena-overhaul-1.0.0-windows-x86_64.zip`, or just drop the zip onto the launcher. You don't need to unzip it.
+3. Under **Add a mod**, choose **File** and select `uya-arena-overhaul-1.0.1-windows-x86_64.zip`, or just drop the zip onto the launcher. You don't need to unzip it.
 4. Make sure **UYA Arena Overhaul** is turned on, then use **Play with mods** (or turn on the Mods switch). Purist mode starts the game without mods.
 
 **Manual install:** extract the zip into a folder named `uya-arena-overhaul` inside `%USERPROFILE%\OpenRAC\active\rac3\data\plugins\`, or the same place in your custom install folder, so that `openrac-mod.json` is directly inside that folder. The launcher method is recommended because it also registers the mod as enabled.

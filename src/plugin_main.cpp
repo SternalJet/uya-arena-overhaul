@@ -3122,7 +3122,7 @@ void load_mod(openrac::Mod& mod) {
 
 } // namespace
 
-OPENRAC_MOD_CPP("uya-arena-overhaul", "1.0.0", load_mod)
+OPENRAC_MOD_CPP("uya-arena-overhaul", "1.0.1", load_mod)
 
 extern "C" OPENRAC_MOD_EXPORT void openrac_mod_unload(void) {
     if (G.in_level7) {

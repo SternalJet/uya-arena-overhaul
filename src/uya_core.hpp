@@ -219,7 +219,6 @@ inline constexpr int32_t GAME_MAX_BOLTS = 99999999; // UYA's own player bolt lim
 inline constexpr int32_t PAY_TO_SPRAY_POT = 300000;
 inline constexpr int32_t PAY_TO_SPRAY_POT_CAP = 375000;
 inline constexpr int32_t PAY_TO_SPRAY_WRENCH_BONUS = 2000;
-inline constexpr double PAY_TO_SPRAY_COST_PER_MAG = 6000.0;
 inline constexpr int32_t PAY_TO_SPRAY_SCALE = 20;
 int32_t rounded_prize(double value);
 int32_t limited_award(int32_t current_bolts, int32_t payout);
@@ -351,7 +350,7 @@ struct PayToSprayState {
     int32_t bolts_earned = 0;
 
     static int32_t per_shot_cost(int32_t max_ammo);
-    static int32_t standard_shot_cost(int32_t max_ammo);
+    static int32_t standard_shot_cost(uint8_t weapon_id, int32_t max_ammo);
     void begin_standard(int32_t initial_pot = PAY_TO_SPRAY_POT);
     void begin(int32_t initial_pot = PAY_TO_SPRAY_POT);
     void end();
@@ -471,7 +470,7 @@ struct GauntletRound {
 const char* special_round_name(SpecialRound kind);
 std::array<CageLoad, REGULAR_CAGES> distribute_all_six_cages(const std::array<uint8_t, 12>& enemies);
 
-inline constexpr const char* MOD_VERSION_TAG = "1.0.0";
+inline constexpr const char* MOD_VERSION_TAG = "1.0.1";
 inline constexpr int RESUME_FORMAT_VERSION = 2;
 inline constexpr int PENDING_BET_FORMAT_VERSION = 1;
 inline constexpr int GAUNTLET_RESUME_LIMIT = 2;
@@ -499,7 +498,7 @@ ResumeLoadStatus deserialize_gauntlet_resume(const std::string& text, GauntletRe
 int gauntlet_resumes_left(int resumes_used);
 // Completed records and pending bets are separate and survive this check.
 inline bool gauntlet_resume_version_compatible(const GauntletResumeData& d) {
-    return d.mod_version == MOD_VERSION_TAG;
+    return d.mod_version == MOD_VERSION_TAG || d.mod_version == "1.0.0"; // 1.0.1 leaves the Gauntlet unchanged.
 }
 // Arena challenge controller states: 2-3 intro, 4 round setup, 5 spawning, 6 combat until the
 // wave is dead, 7 round cleared (next round or win). The challenge ends in state 8 (death, quit,
